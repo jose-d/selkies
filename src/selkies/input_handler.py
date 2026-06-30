@@ -978,12 +978,31 @@ class WebRTCInput:
         if not self.xkb_keymap:
             return
         
+        xkb_layout = os.environ.get("XKB_DEFAULT_LAYOUT", "us")
+        xkb_variant = os.environ.get("XKB_DEFAULT_VARIANT", "")
+        xkb_options = os.environ.get("XKB_DEFAULT_OPTIONS", "")
         try:
             self.xkb_keymap = self.xkb_ctx.keymap_new_from_names(
-                rules="evdev", model="pc105", layout="us", variant="", options=""
+                rules="evdev",
+                model="pc105",
+                layout=xkb_layout,
+                variant=xkb_variant,
+                options=xkb_options,
+            )
+            logger_webrtc_input.info(
+                "Built Wayland keymap from XKB layout=%r, variant=%r, options=%r.",
+                xkb_layout,
+                xkb_variant,
+                xkb_options,
             )
         except Exception as e:
-            logger_webrtc_input.warning(f"Could not force 'us' layout, using default: {e}")
+            logger_webrtc_input.warning(
+                "Could not build configured XKB layout=%r, variant=%r, options=%r; using default: %s",
+                xkb_layout,
+                xkb_variant,
+                xkb_options,
+                e,
+            )
 
         min_kc = self.xkb_keymap.min_keycode()
         max_kc = self.xkb_keymap.max_keycode()

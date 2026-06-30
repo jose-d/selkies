@@ -127,6 +127,11 @@ Settings are automatically named based on their variable name (e.g., `audio_enab
 *   **CLI Flag**: The name is converted to kebab-case: `--audio-enabled`
 *   **Standard Environment Variable**: The name is prefixed with `SELKIES_` and converted to uppercase: `SELKIES_AUDIO_ENABLED`
 
+Wayland keyboard scancode mapping also honors the standard XKB environment
+variables `XKB_DEFAULT_LAYOUT`, `XKB_DEFAULT_VARIANT`, and
+`XKB_DEFAULT_OPTIONS`. For example, set `XKB_DEFAULT_LAYOUT=cz` before starting
+Selkies to build the Wayland keymap from the Czech layout.
+
 ### Setting Types and UI Customization
 
 Certain setting types have special syntax for advanced control over the client-side UI and available options. A key concept is that **any setting that is locked to a single value will not be rendered in the UI**, giving the user no option to change it. This, combined with the various `ui_` visibility settings, allows administrators to completely customize the client interface.
